@@ -26,13 +26,13 @@ export default class LoaderPlugin extends Plugin {
 			this.addSettingTab(new LoaderSettingTab(this.app, this));
 		});
 	}
-	
+
 	private TryRegisterTxt(): void {
 		if (this.settings.doLoadTxt || this.settings.doLoadXml)
 			this.registerView(constants.VIEW_TYPE_TXT, (leaf: WorkspaceLeaf) => new TxtView(leaf, this));
 
 		if (this.settings.doLoadTxt)
-			this.registerExtensions([constants.EXT_TXT], constants.VIEW_TYPE_TXT);
+			this.registerExtensions([constants.EXT_TXT, constants.EXT_JS], constants.VIEW_TYPE_TXT);
 
 		if (this.settings.doCreateTxt)
 			this.registerContextMenuCommand(constants.EXT_TXT);
@@ -96,7 +96,6 @@ export default class LoaderPlugin extends Plugin {
 		this.registerEvent(
 			this.app.workspace.on("file-menu", (menu, file) => {
 				const parent = file instanceof TFile ? file.parent : file;
-
 				menu.addItem((item) => {
 					item
 						.setTitle(`Create .${fileExt} file`)
