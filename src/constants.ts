@@ -12,3 +12,4 @@ export const EXT_XSD = "xsd";
 export const EXT_TXT = "txt";
 export const EXT_YAML = "yaml";
 export const EXT_YML = "yml";
+export const EXT_JS = "js";
